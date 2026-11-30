@@ -612,7 +612,7 @@ Run with `npm test -- --watchAll=false`:
 
 - **Workflow:** `.github/workflows/azure-static-web-apps-zealous-mud-0d3297f0f.yml`
 - **Triggers:** Push and Pull Requests targeting `main`.
-- **Behavior:** Builds the React app from `/` (`output_location: "build"`) and deploys via `Azure/static-web-apps-deploy@v1` using GitHub OIDC (`id-token: write`) + secret `AZURE_STATIC_WEB_APPS_API_TOKEN_ADCCATALOGWRITERTESTING`. PRs get preview environments that tear down on close.
+- **Behavior:** Runs `test_job` (`npm ci` + `CI=true npm test -- --watchAll=false` on Node 22) first; once tests pass, `build_and_deploy_job` builds the React app from `/` (`output_location: "build"`) and deploys via `Azure/static-web-apps-deploy@v1` using GitHub OIDC (`id-token: write`) + secret `AZURE_STATIC_WEB_APPS_API_TOKEN_ADCCATALOGWRITERTESTING`. PRs get preview environments that tear down on close.
 - **Branch convention:** Development work is typically merged into `develop`, then PR'd into `main` to trigger production deployment.
 
 ---
@@ -621,11 +621,8 @@ Run with `npm test -- --watchAll=false`:
 
 Keep these historical quirks in mind so they never catch you off guard:
 
-1. **`Basic DMP` visible vs. hidden manifest mismatch:** `public/schemas/Basic_OCA_package.json` (`EA5-t0o...`) is marked `status: "deprecated"` (v1.0.0) in `KNOWN_SCHEMA_MANIFEST`, while `public/schemas/hidden/Basic_DMP_OCA_package_v6.json` (`EOuPm5G...`) is marked `status: "active"` (v6.0.0). If promoting v6 to visible, move the files to match `KNOWN_SCHEMA_MANIFEST` and `FALLBACK_SCHEMA_INDEX`.
-2. **`OpenAIRE` duplicate SAID:** Both `public/schemas/OpenAIRE_OCA_package.json` and `public/schemas/hidden/OpenAIRE_OCA_package_Original.json` share the SAID `ELFQbADu3w__7hDbaF6iY_1nOa68LgJWmqf3B_dTV0e5`. The visible bundle wins because `allParsedSchemas` concatenates `[...visibleSchemas, ...hiddenSchemas]`.
-3. **`DataCite` placeholder SAID:** `public/schemas/hidden/DataCite_OCA_package.json` has `"d": "####digest_of_oca_datacite_package####"` (unfinished/experimental schema kept hidden).
-4. **Legacy `"contribitor"` typo fallback:** `src/utils/normalizeJson.js` includes a deliberate compatibility fallback mapping `"contribitor"` -> `"contributor"` for older records created against an earlier schema typo. Do not remove unless confirmed no legacy records rely on it.
-5. **Inactive workflow file in `src/utils/update-schema-addition.yml`:** This GitHub Actions YAML sits in `src/utils/`, not `.github/workflows/`, so GitHub does not execute it.
-6. **Empty `state/` directory:** An empty folder at the repo root (unused by runtime code).
-7. **Dataset schema special-casing in `ViewPage.jsx`:** Any schema whose name includes `"dataset"` (case-insensitive) skips `normalizeVersion()` on `resourceVersion`, omits the `v` prefix on the Resource Version chip, and mirrors `semVer` into top-level `datasetVersion` and `version` on export.
-8. **Restart dev server after schema file changes:** Adding, renaming, moving, or deleting JSON files in `public/schemas/` will not update `__SCHEMA_INDEX__` until `npm start` is restarted.
+1. **`OpenAIRE` duplicate SAID:** Both `public/schemas/OpenAIRE_OCA_package.json` and `public/schemas/hidden/OpenAIRE_OCA_package_Original.json` share the SAID `ELFQbADu3w__7hDbaF6iY_1nOa68LgJWmqf3B_dTV0e5`. The visible bundle wins because `allParsedSchemas` concatenates `[...visibleSchemas, ...hiddenSchemas]`.
+2. **`DataCite` placeholder SAID:** `public/schemas/hidden/DataCite_OCA_package.json` has `"d": "####digest_of_oca_datacite_package####"` (unfinished/experimental schema kept hidden).
+3. **Legacy `"contribitor"` typo fallback:** `src/utils/normalizeJson.js` includes a deliberate compatibility fallback mapping `"contribitor"` -> `"contributor"` for older records created against an earlier schema typo. Do not remove unless confirmed no legacy records rely on it.
+4. **Dataset schema special-casing in `ViewPage.jsx`:** Any schema whose name includes `"dataset"` (case-insensitive) skips `normalizeVersion()` on `resourceVersion`, omits the `v` prefix on the Resource Version chip, and mirrors `semVer` into top-level `datasetVersion` and `version` on export.
+5. **Restart dev server after schema file changes:** Adding, renaming, moving, or deleting JSON files in `public/schemas/` will not update `__SCHEMA_INDEX__` until `npm start` is restarted.

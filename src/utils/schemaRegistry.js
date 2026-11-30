@@ -106,6 +106,7 @@ export const KNOWN_SCHEMA_MANIFEST = {
   "EPfNmX2yI8Ctn_HxVzqTwZyzVkP_whK2kOtJPeYWD3pT": {
     family: "ContextHub_schema_catalogue_record",
     version: "1.0.0",
+    isVersionOf: "EKXaGk0pzYY8hMX0uAzyU3gOTPw1saFN-IPzgHWw7I1I",
     status: "active",
   },
   "EKXaGk0pzYY8hMX0uAzyU3gOTPw1saFN-IPzgHWw7I1I": {
@@ -116,13 +117,13 @@ export const KNOWN_SCHEMA_MANIFEST = {
   "EA5-t0oGau19k-wmR4-WsxD44ed6-WpUQUC26ztoTta3": {
     family: "Basic DMP",
     version: "1.0.0",
-    status: "deprecated",
+    isVersionOf: "EOuPm5G8zb5M2RrIa87yHEwhWqWJdHb8GmfC4eRpi-E2",
+    status: "active",
   },
   "EOuPm5G8zb5M2RrIa87yHEwhWqWJdHb8GmfC4eRpi-E2": {
     family: "Basic DMP",
-    version: "6.0.0",
-    isVersionOf: "EA5-t0oGau19k-wmR4-WsxD44ed6-WpUQUC26ztoTta3",
-    status: "active",
+    version: "0.1.0",
+    status: "deprecated",
   },
   "EE4QpFQwDzOP1xjn9iffzZm5Wx1RlybSeU7RKIFsGkTs": {
     family: "ContextHub_project_catalogue_record",

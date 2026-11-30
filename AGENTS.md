@@ -79,8 +79,6 @@ Client-side React 19 SPA that dynamically renders multi-page metadata forms from
 `ContextHub_dataset_catalogue_record` (`EMEb1rkdFU80zKjzCKVrRe8V69m8HTm1brZV7v8BbAJ5`), `ContextHub_project_catalogue_record` (`EE4QpFQwDzOP1xjn9iffzZm5Wx1RlybSeU7RKIFsGkTs`), `ContextHub_questionnaire_catalogue_record` (`ELj685L9fDdQUFJV-5EffI1sUMrYu2j1jKOhy8u3SXi8`), `ContextHub_sample_catalogue_record` (`EBnRcfUjeyJ_U8RHxfYuhlo7PokXxzpqsT5djkSHE_vh`), `ContextHub_schema_catalogue_record` (`EPfNmX2yI8Ctn_HxVzqTwZyzVkP_whK2kOtJPeYWD3pT`, v1.0.0; deprecated v0.1.0 `EKXaGk0pzYY8hMX0uAzyU3gOTPw1saFN-IPzgHWw7I1I` in `hidden/`).
 
 ## 7. Known Quirks
-- `Basic DMP`: `public/schemas/Basic_OCA_package.json` (`EA5-t0o...`) is marked `deprecated` v1.0.0 in `KNOWN_SCHEMA_MANIFEST`, while `hidden/Basic_DMP_OCA_package_v6.json` (`EOuPm5G...`) is marked `active` v6.0.0.
 - `OpenAIRE`: `public/schemas/OpenAIRE_OCA_package.json` and `hidden/OpenAIRE_OCA_package_Original.json` share SAID `ELFQbADu3w...` (visible wins).
 - `DataCite` (`hidden/DataCite_OCA_package.json`) uses placeholder SAID `####digest_of_oca_datacite_package####`.
-- `src/utils/update-schema-addition.yml` is outside `.github/workflows/` (inactive). Root `state/` directory is empty/unused.
 - `normalizeJson.js` intentionally retains a legacy `"contribitor"` -> `"contributor"` fallback.

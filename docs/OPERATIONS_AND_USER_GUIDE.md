@@ -29,7 +29,7 @@ Before modifying any schema, understand the **four places** that work together w
 
 | Schema Family (`meta[0].name`) | File (`public/schemas/`) | Active SAID (`d`) |
 |---|---|---|
-| `Basic DMP` | `Basic_OCA_package.json` *(see note in Developer Guide §9)* | `EA5-t0oGau19k-wmR4-WsxD44ed6-WpUQUC26ztoTta3` *(v6 in `hidden/`: `EOuPm5G...`)* |
+| `Basic DMP` | `Basic_OCA_package.json` | `EA5-t0oGau19k-wmR4-WsxD44ed6-WpUQUC26ztoTta3` *(v0.1.0 archived in `hidden/`: `EOuPm5G...`)* |
 | `cataloguerecord_DCAT.top` | `cataloguerecord_DCAT.top_OCA_package.json` | `EFyyq7pbgewSwaeAZlBKl4Zk2nciNTfB2CpnEjphcnQ8` |
 | `ContextHub_dataset_catalogue_record` | `ContextHub_dataset_catalogue_record_OCA_package.json` | `EMEb1rkdFU80zKjzCKVrRe8V69m8HTm1brZV7v8BbAJ5` |
 | `ContextHub_project_catalogue_record` | `ContextHub_project_catalogue_record_OCA_package.json` | `EE4QpFQwDzOP1xjn9iffzZm5Wx1RlybSeU7RKIFsGkTs` |

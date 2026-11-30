@@ -220,7 +220,7 @@ describe("FormPage embedded edit prefill under React.StrictMode", () => {
       "dcat.version": "2.0.0",
       "dcterms.title": "Soil Moisture Dataset",
       "dcterms.description": "Preloaded soil dataset description",
-      "dcterms.type": "Dataset",
+      "dcterms.type": "dataset",
       "dcterms.identifier": "EXTERNAL_DATA/soil_dataset2.csv",
       "dcterms.issued": "2025-06-14",
       "dcterms.conformsTo": "https://example.org/schema",
